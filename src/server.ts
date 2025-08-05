@@ -4,7 +4,12 @@ import { createClient } from 'redis';
 const app = express();
 const port = process.env.PORT || 3000;
 
-const redisClient = createClient();
+const redisClient = createClient({
+  socket: {
+    host: process.env.REDIS_HOST || 'master.redist-test-elastcache.80lrdm.use1.cache.amazonaws.com',
+    port: parseInt(process.env.REDIS_PORT || '6379')
+  }
+});
 redisClient.on('error', (err) => console.error('Redis Client Error', err));
 
 // Generate a dummy USD/LKR rate
